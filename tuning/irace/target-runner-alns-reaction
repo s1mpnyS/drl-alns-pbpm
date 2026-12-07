@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# irace target runner for scenario "alns-reaction". irace calls:
+#   target-runner-alns-reaction <config-id> <instance-id> <seed> <instance> [--param value ...]
+# Parameters that irace does not pass keep their manuscript value.
+# Set BPM_PYTHON to the interpreter of the experiment environment if needed.
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+cd "$REPO_ROOT"
+exec "${BPM_PYTHON:-python3}" BPM_Irace_Target.py \
+    --algorithm alns --iterations 200 \
+    --log-dir tuning/irace/results-alns-reaction/evaluations \
+    "$@"

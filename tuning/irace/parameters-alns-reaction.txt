@@ -1,0 +1,6 @@
+# Main tuning experiment: roulette-wheel reaction factor of ALNS-RW only.
+# The destroy fraction (0.4) and the SA calibration (p0 = 0.8, pf = 0.05,
+# delta ratio = 0.05) stay shared with DRL-ALNS, so the main comparison keeps
+# isolating the operator-selection mechanism.
+# name     switch         type  range
+reaction   "--reaction "  r     (0.05, 0.90)

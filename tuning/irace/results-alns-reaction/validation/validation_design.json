@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "algorithm": "alns",
+  "iterations": 200,
+  "baseline_label": "manuscript_default",
+  "configurations": {
+    "manuscript_default": {
+      "destroy_fraction": 0.4,
+      "reaction": 0.2,
+      "initial_acceptance": 0.8,
+      "final_acceptance": 0.05,
+      "delta_ratio": 0.05
+    },
+    "elite_21": {
+      "destroy_fraction": 0.4,
+      "reaction": 0.1177,
+      "initial_acceptance": 0.8,
+      "final_acceptance": 0.05,
+      "delta_ratio": 0.05
+    }
+  },
+  "instances": [
+    {
+      "name": "100lot_10machine_10recipe/n100_m10_e10-1",
+      "sha256": "7cd1a19477aa9537a0bffc52d10e1a1ebd38cc311959d8997153e73a75fa6d4a"
+    },
+    {
+      "name": "100lot_10machine_15recipe/n100_m10_e15-1",
+      "sha256": "d0d4904e882d716f5201901b3649463ad3ca57e3589de8b93a047ee9c21b9b88"
+    },
+    {
+      "name": "100lot_10machine_20recipe/n100_m10_e20-1",
+      "sha256": "c3b68f1f5e9badf775ab07feb4bf99286478c3c33fb7c7abbecd9a538a3fb40f"
+    },
+    {
+      "name": "100lot_10machine_5recipe/n100_m10_e5-1",
+      "sha256": "35ae5e92f105dbc28c877ba0512c280e5e0dd77b86abe71932fd76068d2d3533"
+    },
+    {
+      "name": "100lot_30machine_10recipe/n100_m30_e10-1",
+      "sha256": "cd8d8135fbb96901a6b59633b05735d74e51ac1a9c03c8acb0f6e9002a1a81da"
+    },
+    {
+      "name": "100lot_30machine_15recipe/n100_m30_e15-1",
+      "sha256": "fa4d570ac81d0ffc635e3410ac5636089f2f8f4a601235ce042a96149017dc75"
+    },
+    {
+      "name": "100lot_30machine_20recipe/n100_m30_e20-1",
+      "sha256": "de010ab31e4b86bee10edfd7580ba321a79969fa3ce61097739864671bbb79b1"
+    },
+    {
+      "name": "100lot_30machine_5recipe/n100_m30_e5-1",
+      "sha256": "d04e7225a826e531a2699f243344538b560d1b39aa32a87196a37e0c3456b66a"
+    },
+    {
+      "name": "100lot_50machine_10recipe/n100_m50_e10-1",
+      "sha256": "a4555c959c72f628b420d88960df524bc00c79cce7a4a6364644f7ea11ff92c5"
+    },
+    {
+      "name": "100lot_50machine_15recipe/n100_m50_e15-1",
+      "sha256": "2647205d439ec7b890b8c1b56cd4625305405c3045af24c071ca07db5a427049"
+    },
+    {
+      "name": "100lot_50machine_20recipe/n100_m50_e20-1",
+      "sha256": "5f23ec5fe48bcbbe127014be3d81c508f18991e7797fcbabf760e634823d3c07"
+    },
+    {
+      "name": "100lot_50machine_5recipe/n100_m50_e5-1",
+      "sha256": "5da701c4141bb4eaf6bb249e6086fc7590cd18b25dc1e6ccaa89ac3380812c6a"
+    }
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "policy_sha256": null
+}

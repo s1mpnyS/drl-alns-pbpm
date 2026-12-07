@@ -1,0 +1,16 @@
+relative_path,n_lots,n_machines,n_recipes,run,difficulty_group,selection_rationale
+dataset/generated_scalability/100 lot_10 machine_5 recipe/n100_m10_e5-1.xlsx,100,10,5,1,difficult,Stratum anchor: run 1 with few machines and low recipe diversity
+dataset/generated_scalability/100 lot_10 machine_20 recipe/n100_m10_e20-1.xlsx,100,10,20,1,difficult,Stratum anchor: run 1 with few machines and high recipe diversity
+dataset/generated_scalability/100 lot_50 machine_5 recipe/n100_m50_e5-1.xlsx,100,50,5,1,easy,Stratum anchor: run 1 with many machines and low recipe diversity
+dataset/generated_scalability/100 lot_50 machine_20 recipe/n100_m50_e20-1.xlsx,100,50,20,1,easy,Stratum anchor: run 1 with many machines and high recipe diversity
+dataset/generated_scalability/100 lot_10 machine_20 recipe/n100_m10_e20-2.xlsx,100,10,20,2,difficult,Deliberate replicate from the constrained 10-machine 20-recipe stratum
+dataset/generated_scalability/200 lot_10 machine_5 recipe/n200_m10_e5-1.xlsx,200,10,5,1,difficult,Stratum anchor: run 1 with few machines and low recipe diversity
+dataset/generated_scalability/200 lot_10 machine_20 recipe/n200_m10_e20-1.xlsx,200,10,20,1,difficult,Stratum anchor: run 1 with few machines and high recipe diversity
+dataset/generated_scalability/200 lot_50 machine_5 recipe/n200_m50_e5-1.xlsx,200,50,5,1,easy,Stratum anchor: run 1 with many machines and low recipe diversity
+dataset/generated_scalability/200 lot_50 machine_20 recipe/n200_m50_e20-1.xlsx,200,50,20,1,easy,Stratum anchor: run 1 with many machines and high recipe diversity
+dataset/generated_scalability/200 lot_10 machine_20 recipe/n200_m10_e20-2.xlsx,200,10,20,2,difficult,Deliberate replicate from the constrained 10-machine 20-recipe stratum
+dataset/generated_scalability/300 lot_10 machine_5 recipe/n300_m10_e5-1.xlsx,300,10,5,1,difficult,Stratum anchor: run 1 with few machines and low recipe diversity
+dataset/generated_scalability/300 lot_10 machine_20 recipe/n300_m10_e20-1.xlsx,300,10,20,1,difficult,Stratum anchor: run 1 with few machines and high recipe diversity
+dataset/generated_scalability/300 lot_50 machine_5 recipe/n300_m50_e5-1.xlsx,300,50,5,1,easy,Stratum anchor: run 1 with many machines and low recipe diversity
+dataset/generated_scalability/300 lot_50 machine_20 recipe/n300_m50_e20-1.xlsx,300,50,20,1,easy,Stratum anchor: run 1 with many machines and high recipe diversity
+dataset/generated_scalability/300 lot_10 machine_20 recipe/n300_m10_e20-2.xlsx,300,10,20,2,difficult,Deliberate replicate from the constrained 10-machine 20-recipe stratum

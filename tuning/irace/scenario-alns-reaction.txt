@@ -1,0 +1,16 @@
+## irace scenario "alns-reaction" (main experiment: ALNS-RW reaction factor only). Run from this directory:
+##   bash run_irace.sh alns-reaction [parallel]
+parameterFile      = "./parameters-alns-reaction.txt"
+configurationsFile = "./default-alns-reaction.txt"      # manuscript setting as initial candidate
+trainInstancesDir  = ""
+trainInstancesFile = "./instances-tuning.txt" # written by BPM_Generate_Tuning_Instances.py
+targetRunner       = "./target-runner-alns-reaction"     # use "./target-runner-alns-reaction.bat" on Windows
+execDir            = "./exec-alns-reaction"
+logFile            = "../results-alns-reaction/irace.Rdata"   # relative to execDir
+maxExperiments     = 300
+firstTest          = 5
+testType           = "F-test"
+digits             = 4
+deterministic      = 0
+seed               = 20261203
+parallel           = 8

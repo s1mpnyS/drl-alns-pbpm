@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+.venv/
+reproduced/
+*.log
+*.Rdata
+*.rds
+*.Rhistory
+trace.csv
+runs/
+evaluations/
+exec-*/
+~$*
