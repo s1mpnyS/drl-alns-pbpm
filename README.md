@@ -22,6 +22,7 @@ The dependencies above pin the environment used to check this public package. Us
 | 24 irace tuning and 12 held-out validation instances | [dataset/tuning](dataset/tuning), [dataset/validation](dataset/validation) |
 | PPO checkpoints and training settings | [results](results) |
 | Per-instance results for the released Section 5.2 groups, including DH and the Gurobi reference | [test_results](test_results) |
+| Gurobi MIP reference for the 320 small instances, all proven optimal | [test_results/mip_final](test_results/mip_final) |
 | E1 repeated-seed results for 300 runs | [run_results.csv](test_results/robustness_e1/run_results.csv) |
 | E1 per-iteration makespans for the convergence analysis | [iteration_results.csv](test_results/robustness_e1/iteration_results.csv) |
 | E2 run results for three wall-clock budgets, 60 runs per budget | [Limited](test_results/e2_short_10inst/run_results.csv), [Moderate](test_results/e2_long_10inst/run_results.csv), [Extended](test_results/e2_extended_2xshort_10inst/run_results.csv) |
@@ -37,12 +38,18 @@ The 300-lot CSV transcribes the authors' corrected comparison table, including i
 The analysis summarizes 320 small instances and 120 scalability instances (40 each at 100, 200, and 300 lots) from the result CSVs below.
 
 ~~~sh
-python BPM_Result_Analyzer.py --test-inputs test_results/rewardv2_results test_results/scalability_results --dh-inputs test_results/dh_results --mip-inputs test_results/mip_results --no-sa-inputs test_results/ablation_results/no_sa_100lot_fixed.csv --quality-only-inputs test_results/ablation_results/quality_only_100lot_fixed.csv --output-dir reproduced/statistical_analysis
+python BPM_Result_Analyzer.py --test-inputs test_results/rewardv2_results test_results/scalability_results --dh-inputs test_results/dh_results --mip-inputs test_results/mip_final --no-sa-inputs test_results/ablation_results/no_sa_100lot_fixed.csv --quality-only-inputs test_results/ablation_results/quality_only_100lot_fixed.csv --output-dir reproduced/statistical_analysis
 ~~~
 
 For E1 and E2, use the functions `summarize_runs` and `paired_method_statistics` in [experiments/robustness_analysis.py](experiments/robustness_analysis.py) with the corresponding `run_results.csv` loaded as a pandas DataFrame. Use `convergence_by_iteration` with E1's `iteration_results.csv` to regenerate the normalized convergence series. That CSV records the original makespans at initialization and after each search iteration for each E1 run.
 
-For the small benchmark, the Gurobi reference is the best feasible makespan returned at the end of each run. The 320 reference values include 13 time-limit incumbents. The solver certified optimality for its model on 307 instances. The legacy CSV field `optimal_hits` counts objective matches to the reference at a tolerance of 1e-6.
+For the small benchmark, the Gurobi reference values are in [test_results/mip_final](test_results/mip_final). The MIP uses formulation (1)-(16) with B = N batch positions per machine and the valid inequalities and symmetry-breaking constraints (S1)-(S7) given in the supplementary material. The runs used Gurobi 13.0.2 with ten threads and a 3,600 s limit per instance on an Intel Core i5-14600KF with 32 GB RAM, and all 320 instances were solved to proven optimality. [test_results/mip_results](test_results/mip_results) keeps the earlier runs with floor(N/M) positions per machine; their makespans equal the proven optima on all 320 instances. The legacy CSV field `optimal_hits` counts objective matches to the reference at a tolerance of 1e-6.
+
+The summary for Table 9 and the supplementary MIP table is rebuilt from the saved CSVs with:
+
+~~~sh
+python BPM_MIP_Report.py --mip-dir test_results/mip_final --output-dir reproduced/mip_report
+~~~
 
 ## Rerun the searches
 
@@ -60,13 +67,20 @@ python BPM_Tester.py --dataset-dir "dataset/generated_scalability/100 lot_10 mac
 
 Change the four directory prefixes and output name to 200 or 300 for cross-size evaluations.
 
-To rerun the DH and small-instance MIP references, use the benchmark directory and its machine count. The Gurobi script uses the historical batch-slot bound 'floor(N/M)'.
+To rerun the DH reference, use the benchmark directory and its machine count:
 
 ~~~sh
 python BPM_DH.py "dataset/15 lot_2 machine" --machines 2 --output-path reproduced/dh_15lot_2machine.csv
-python -m pip install gurobipy==13.0.2
-python BPM_Gurobi_MIP.py "dataset/15 lot_2 machine" --machines 2 --time-limit 3600 --mip-gap 0 --output-path reproduced/gurobi_15lot_2machine.csv
 ~~~
+
+To rerun the MIP reference with B = N and constraints (S1)-(S7), choose one or more groups. The script writes one CSV per group and resumes an interrupted run from the same output directory.
+
+~~~sh
+python -m pip install gurobipy==13.0.2
+python BPM_Gurobi_MIP_FullSlots.py --groups 15:2 15:3 20:2 20:3 --strengthen --time-limit 3600 --threads 10 --output-dir reproduced/mip_final
+~~~
+
+`BPM_Gurobi_MIP.py` solves the original implementation with floor(N/M) positions per machine, which produced [test_results/mip_results](test_results/mip_results).
 
 ## Rerun E1 and E2
 

@@ -1,0 +1,155 @@
+{
+  "groups": {
+    "15:2": {
+      "instances": 80,
+      "proven_optimal": 80,
+      "time_limit_reached": 0,
+      "mean_runtime_s": 1.9221082359552384,
+      "median_runtime_s": 0.21675848960876465,
+      "max_runtime_s": 24.693599939346313,
+      "legacy_proven_optimal": 78,
+      "legacy_same_objective": 80,
+      "legacy_compared": 80,
+      "methods": {
+        "MIP": {
+          "mean_cmax": 51.9625,
+          "mean_rpd": 0.0,
+          "optimal": 80,
+          "matches_best_known_only": 0
+        },
+        "DH": {
+          "mean_cmax": 52.075,
+          "mean_rpd": 0.24544155536852125,
+          "optimal": 73,
+          "matches_best_known_only": 0
+        },
+        "ALNS": {
+          "mean_cmax": 51.975,
+          "mean_rpd": 0.018382352941176468,
+          "optimal": 79,
+          "matches_best_known_only": 0
+        },
+        "DRL-ALNS": {
+          "mean_cmax": 51.9625,
+          "mean_rpd": 0.0,
+          "optimal": 80,
+          "matches_best_known_only": 0
+        }
+      }
+    },
+    "15:3": {
+      "instances": 80,
+      "proven_optimal": 80,
+      "time_limit_reached": 0,
+      "mean_runtime_s": 1.6098726779222488,
+      "median_runtime_s": 0.2467564344406128,
+      "max_runtime_s": 46.546570777893066,
+      "legacy_proven_optimal": 80,
+      "legacy_same_objective": 80,
+      "legacy_compared": 80,
+      "methods": {
+        "MIP": {
+          "mean_cmax": 48.9125,
+          "mean_rpd": 0.0,
+          "optimal": 80,
+          "matches_best_known_only": 0
+        },
+        "DH": {
+          "mean_cmax": 49.1375,
+          "mean_rpd": 0.5945057520418088,
+          "optimal": 72,
+          "matches_best_known_only": 0
+        },
+        "ALNS": {
+          "mean_cmax": 48.925,
+          "mean_rpd": 0.03205128205128205,
+          "optimal": 79,
+          "matches_best_known_only": 0
+        },
+        "DRL-ALNS": {
+          "mean_cmax": 48.9125,
+          "mean_rpd": 0.0,
+          "optimal": 80,
+          "matches_best_known_only": 0
+        }
+      }
+    },
+    "20:2": {
+      "instances": 80,
+      "proven_optimal": 80,
+      "time_limit_reached": 0,
+      "mean_runtime_s": 10.447566875815392,
+      "median_runtime_s": 1.153652548789978,
+      "max_runtime_s": 100.23205900192261,
+      "legacy_proven_optimal": 71,
+      "legacy_same_objective": 80,
+      "legacy_compared": 80,
+      "methods": {
+        "MIP": {
+          "mean_cmax": 51.7125,
+          "mean_rpd": 0.0,
+          "optimal": 80,
+          "matches_best_known_only": 0
+        },
+        "DH": {
+          "mean_cmax": 52.2125,
+          "mean_rpd": 0.9740729215299122,
+          "optimal": 68,
+          "matches_best_known_only": 0
+        },
+        "ALNS": {
+          "mean_cmax": 51.7375,
+          "mean_rpd": 0.03402777777777778,
+          "optimal": 78,
+          "matches_best_known_only": 0
+        },
+        "DRL-ALNS": {
+          "mean_cmax": 51.7125,
+          "mean_rpd": 0.0,
+          "optimal": 80,
+          "matches_best_known_only": 0
+        }
+      }
+    },
+    "20:3": {
+      "instances": 80,
+      "proven_optimal": 80,
+      "time_limit_reached": 0,
+      "mean_runtime_s": 39.195619970560074,
+      "median_runtime_s": 0.6065770387649536,
+      "max_runtime_s": 1595.196496963501,
+      "legacy_proven_optimal": 78,
+      "legacy_same_objective": 80,
+      "legacy_compared": 80,
+      "methods": {
+        "MIP": {
+          "mean_cmax": 50.3875,
+          "mean_rpd": 0.0,
+          "optimal": 80,
+          "matches_best_known_only": 0
+        },
+        "DH": {
+          "mean_cmax": 50.725,
+          "mean_rpd": 0.9059019044921302,
+          "optimal": 68,
+          "matches_best_known_only": 0
+        },
+        "ALNS": {
+          "mean_cmax": 50.475,
+          "mean_rpd": 0.20180194420599537,
+          "optimal": 74,
+          "matches_best_known_only": 0
+        },
+        "DRL-ALNS": {
+          "mean_cmax": 50.4,
+          "mean_rpd": 0.02976190476190476,
+          "optimal": 79,
+          "matches_best_known_only": 0
+        }
+      }
+    }
+  },
+  "total_instances": 320,
+  "total_proven_optimal": 320,
+  "unproven": []
+}

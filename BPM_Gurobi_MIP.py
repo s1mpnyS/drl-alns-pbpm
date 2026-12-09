@@ -36,6 +36,8 @@ def solve_gurobi_mip(
     threads: int = 0,
     solver_log: bool = False,
     batch_slots: int | None = None,
+    strengthen: bool = False,
+    start_schedule: Sequence[dict[str, object]] | None = None,
 ) -> GurobiMIPResult:
     """Solve one instance using the authors' active MIP formulation.
 
@@ -43,8 +45,14 @@ def solve_gurobi_mip(
     paper. The paper bound keeps the comparison with the published model; a
     bound of N slots per machine never cuts off a feasible schedule and is
     used when a proven optimum is required (illustrative example).
+
+    ``strengthen`` adds valid inequalities and symmetry-breaking constraints
+    (S1)-(S7) of the supplementary material (see ``_add_strengthening``); they remove no optimal schedule. A decoded
+    ``start_schedule`` from another solve is passed to Gurobi as a MIP start.
     """
-    result, _ = _solve_gurobi_model(instance, time_limit, mip_gap, threads, solver_log, batch_slots)
+    result, _ = _solve_gurobi_model(
+        instance, time_limit, mip_gap, threads, solver_log, batch_slots, strengthen, start_schedule,
+    )
     return result
 
 
@@ -55,13 +63,17 @@ def solve_gurobi_mip_with_schedule(
     threads: int = 0,
     solver_log: bool = False,
     batch_slots: int | None = None,
+    strengthen: bool = False,
+    start_schedule: Sequence[dict[str, object]] | None = None,
 ) -> tuple[GurobiMIPResult, list[dict[str, object]]]:
     """Solve one instance and also return the decoded batch schedule.
 
     Each schedule entry uses the keys of ``BPM_MIP`` (machine, batch_slot,
     recipe, lot_indices, total_size, capacity, start_time, finish_time).
     """
-    return _solve_gurobi_model(instance, time_limit, mip_gap, threads, solver_log, batch_slots)
+    return _solve_gurobi_model(
+        instance, time_limit, mip_gap, threads, solver_log, batch_slots, strengthen, start_schedule,
+    )
 
 
 def _solve_gurobi_model(
@@ -71,6 +83,8 @@ def _solve_gurobi_model(
     threads: int,
     solver_log: bool,
     batch_slots: int | None,
+    strengthen: bool = False,
+    start_schedule: Sequence[dict[str, object]] | None = None,
 ) -> tuple[GurobiMIPResult, list[dict[str, object]]]:
     gp, grb = _require_gurobi()
     lot_count = instance.n_lots
@@ -223,6 +237,11 @@ def _solve_gurobi_model(
                 model.addConstr(finish[machine, batch] <= machine_end[machine])
             model.addConstr(cmax >= machine_end[machine])
 
+        if strengthen:
+            _add_strengthening(gp, model, instance, x, y, start, finish, cmax, batch_count)
+        if start_schedule is not None:
+            _set_mip_start(instance, x, y, start, finish, start_schedule, batch_count, strengthen)
+
         model.Params.OutputFlag = int(solver_log)
         model.Params.TimeLimit = float(time_limit)
         model.Params.MIPGap = float(mip_gap)
@@ -254,12 +273,143 @@ def _solve_gurobi_model(
             mip_gap=relative_gap,
             node_count=node_count,
             runtime_s=float(model.Runtime),
-            backend="gurobi_python_api_paper",
+            backend="gurobi_python_api_paper_strengthened" if strengthen else "gurobi_python_api_paper",
             message=f"Gurobi status {status_code}",
         )
         return result, schedule
     finally:
         model.dispose()
+
+
+def recipe_processing_times(instance: Instance) -> dict[int, float]:
+    """Return P_e; all lots of one recipe share the same processing time."""
+    times: dict[int, float] = {}
+    for lot in instance.lots:
+        known = times.setdefault(lot.recipe, lot.processing_time)
+        if known != lot.processing_time:
+            raise ValueError(f"Recipe {lot.recipe} has more than one processing time")
+    return times
+
+
+def min_batches_by_recipe(instance: Instance) -> dict[int, int]:
+    """Return ceil(total size / capacity), a lower bound on the batches of each recipe."""
+    totals: dict[int, float] = {}
+    for lot in instance.lots:
+        totals[lot.recipe] = totals.get(lot.recipe, 0.0) + lot.size
+    return {
+        recipe: max(1, math.ceil(total / instance.get_capacity(recipe) - 1e-9))
+        for recipe, total in totals.items()
+    }
+
+
+def _add_strengthening(
+    gp: Any,
+    model: Any,
+    instance: Instance,
+    x: dict[tuple[int, int, int], Any],
+    y: dict[tuple[int, int, int], Any],
+    start: dict[tuple[int, int], Any],
+    finish: dict[tuple[int, int], Any],
+    cmax: Any,
+    batch_count: int,
+) -> None:
+    """Add constraints that tighten the relaxation without removing any optimum.
+
+    (S1) Y[j,b,e] >= X[i,j,b] for lots i of recipe e. Disaggregates (3), so a
+         used slot has Y = 1 in the relaxation as well.
+    (S2) F[j,b] - S[j,b] >= sum_e P_e Y[j,b,e]. A batch of recipe e lasts P_e.
+    (S3) z[j,b+1] <= z[j,b] with z[j,b] = sum_e Y[j,b,e]. Used slots come
+         first on each machine; any schedule can be renumbered this way.
+    (S4) sum_b z[j,b] >= sum_b z[j+1,b]. Machines are identical, so they can
+         be ordered by their number of batches.
+    (S5) sum_e n_e^min <= sum_{j,b} Y[j,b,e] per recipe, with
+         n_e^min = ceil(sum_{i in J_e} s_i / UB_e).
+    (S6) r_min + sum_{b,e} P_e Y[j,b,e] <= Cmax per machine. Batches on one
+         machine are disjoint, start no earlier than r_min, finish by Cmax.
+    (S7) Cmax >= r_i + p_i for every lot.
+    Applying a permutation of machines and a renumbering of used slots to an
+    optimal schedule satisfies S3-S4 and keeps its makespan; S1, S2 and S5-S7
+    hold for every feasible schedule.
+    """
+    machines = range(instance.n_machines)
+    batches = range(batch_count)
+    recipe_time = recipe_processing_times(instance)
+    recipes = sorted(recipe_time)
+    lots_by_recipe = {recipe: [i for i, lot in enumerate(instance.lots) if lot.recipe == recipe] for recipe in recipes}
+    used = {(j, b): gp.quicksum(y[j, b, e] for e in recipes) for j in machines for b in batches}
+
+    for j in machines:
+        for b in batches:
+            for e in recipes:
+                for i in lots_by_recipe[e]:
+                    model.addConstr(y[j, b, e] >= x[i, j, b], name=f"S1_{j}_{b}_{e}_{i}")
+            model.addConstr(
+                finish[j, b] - start[j, b] >= gp.quicksum(recipe_time[e] * y[j, b, e] for e in recipes),
+                name=f"S2_{j}_{b}",
+            )
+            if b + 1 < batch_count:
+                model.addConstr(used[j, b + 1] <= used[j, b], name=f"S3_{j}_{b}")
+    for j in range(instance.n_machines - 1):
+        model.addConstr(
+            gp.quicksum(used[j, b] for b in batches) >= gp.quicksum(used[j + 1, b] for b in batches),
+            name=f"S4_{j}",
+        )
+    for e, minimum in min_batches_by_recipe(instance).items():
+        model.addConstr(
+            gp.quicksum(y[j, b, e] for j in machines for b in batches) >= minimum,
+            name=f"S5_{e}",
+        )
+    r_min = min(lot.release_time for lot in instance.lots)
+    for j in machines:
+        model.addConstr(
+            r_min + gp.quicksum(recipe_time[e] * y[j, b, e] for b in batches for e in recipes) <= cmax,
+            name=f"S6_{j}",
+        )
+    cmax.LB = max(lot.release_time + lot.processing_time for lot in instance.lots)
+
+
+def _set_mip_start(
+    instance: Instance,
+    x: dict[tuple[int, int, int], Any],
+    y: dict[tuple[int, int, int], Any],
+    start: dict[tuple[int, int], Any],
+    finish: dict[tuple[int, int], Any],
+    schedule: Sequence[dict[str, object]],
+    batch_count: int,
+    ordered: bool,
+) -> None:
+    """Load a decoded schedule as a MIP start.
+
+    Used slots are renumbered from 0 by start time on each machine and, when
+    ``ordered`` is set, machines are relabelled by decreasing batch count, so
+    the start satisfies the symmetry-breaking constraints S3-S4.
+    """
+    position = {lot.idx: i for i, lot in enumerate(instance.lots)}
+    per_machine: dict[int, list[dict[str, object]]] = {j: [] for j in range(instance.n_machines)}
+    for entry in schedule:
+        per_machine[int(entry["machine"])].append(entry)
+    order = list(range(instance.n_machines))
+    if ordered:
+        order.sort(key=lambda j: (-len(per_machine[j]), j))
+    for var in x.values():
+        var.Start = 0.0
+    for var in y.values():
+        var.Start = 0.0
+    for new_machine, old_machine in enumerate(order):
+        entries = sorted(per_machine[old_machine], key=lambda entry: float(entry["start_time"]))
+        if len(entries) > batch_count:
+            raise ValueError("Start schedule uses more slots than the model provides")
+        last_finish = 0.0
+        for slot, entry in enumerate(entries):
+            for idx in entry["lot_indices"]:
+                x[position[int(idx)], new_machine, slot].Start = 1.0
+            y[new_machine, slot, int(entry["recipe"])].Start = 1.0
+            start[new_machine, slot].Start = float(entry["start_time"])
+            finish[new_machine, slot].Start = float(entry["finish_time"])
+            last_finish = float(entry["finish_time"])
+        for slot in range(len(entries), batch_count):
+            start[new_machine, slot].Start = last_finish
+            finish[new_machine, slot].Start = last_finish
 
 
 def solve_files(

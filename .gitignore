@@ -11,3 +11,4 @@ runs/
 evaluations/
 exec-*/
 ~$*
+*.lock
