@@ -1,0 +1,103 @@
+{
+  "cli": {
+    "data_source": "generated",
+    "dataset_default_machines": 10,
+    "dataset_dir": "dataset",
+    "device": "cuda",
+    "ent_coef": 0.03,
+    "hide_instance_log": true,
+    "learning_rate": 0.001,
+    "log_interval": 1,
+    "max_iterations": 200,
+    "num_steps": 128,
+    "profile": "lot100",
+    "save_path": "/workspace/drlalns_pbpstw/calibration_results/C2/P2_s1/checkpoint-best.pt",
+    "seed": 1,
+    "total_timesteps": 128000,
+    "validation_baseline_seed": 1,
+    "validation_instances": 12,
+    "validation_interval": 100,
+    "validation_iterations": 200,
+    "validation_seed": 1000004
+  },
+  "environment": {
+    "action_dim": 9,
+    "action_map": [
+      {
+        "action": 0,
+        "destroy_fraction": 0.4,
+        "name": "D_rand+R_greedy"
+      },
+      {
+        "action": 1,
+        "destroy_fraction": 0.4,
+        "name": "D_rand+R_regret"
+      },
+      {
+        "action": 2,
+        "destroy_fraction": 0.4,
+        "name": "D_rand+R_rand"
+      },
+      {
+        "action": 3,
+        "destroy_fraction": 0.4,
+        "name": "D_worst+R_greedy"
+      },
+      {
+        "action": 4,
+        "destroy_fraction": 0.4,
+        "name": "D_worst+R_regret"
+      },
+      {
+        "action": 5,
+        "destroy_fraction": 0.4,
+        "name": "D_worst+R_rand"
+      },
+      {
+        "action": 6,
+        "destroy_fraction": 0.4,
+        "name": "D_shaw+R_greedy"
+      },
+      {
+        "action": 7,
+        "destroy_fraction": 0.4,
+        "name": "D_shaw+R_regret"
+      },
+      {
+        "action": 8,
+        "destroy_fraction": 0.4,
+        "name": "D_shaw+R_rand"
+      }
+    ],
+    "destroy_fraction": 0.4,
+    "max_iterations": 200,
+    "state_dim": 40,
+    "validation_iterations": 200,
+    "validation_objective": "mean_gap_vs_alns_rw_pct"
+  },
+  "ppo": {
+    "clip_coef": 0.2,
+    "device": "cuda",
+    "ent_coef": 0.03,
+    "gae_lambda": 0.95,
+    "gamma": 0.99,
+    "learning_rate": 0.001,
+    "log_interval": 1,
+    "max_grad_norm": 0.5,
+    "num_minibatches": 4,
+    "num_steps": 128,
+    "seed": 1,
+    "total_timesteps": 128000,
+    "update_epochs": 4,
+    "validation_interval": 100,
+    "vf_coef": 0.5
+  },
+  "reward": {
+    "best_improvement_weight": 20.0,
+    "candidate_gain_clip": 0.05,
+    "candidate_improvement_weight": 5.0,
+    "infeasible_penalty": 1.0,
+    "terminal_quality_weight": 0.0,
+    "unassigned_penalty_weight": 0.1
+  }
+}

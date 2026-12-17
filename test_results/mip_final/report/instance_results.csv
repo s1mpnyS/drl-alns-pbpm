@@ -176,7 +176,7 @@ group,instance,mip_status,mip_objective,mip_bound,mip_gap,mip_runtime_s,mip_node
 20:2,r1R1s2-5,optimal,30.0,30.0,0.0,0.5724761486053467,15,optimal,optimal,30.0,30.0,30.0,30.0
 20:2,r1R1s2-6,optimal,53.0,53.0,0.0,1.403209924697876,111,optimal,limit_reached,53.0,56.0,53.0,53.0
 20:2,r1R1s2-7,optimal,45.0,45.0,0.0,44.47142791748047,29368,optimal,limit_reached,45.0,46.0,45.0,45.0
-20:2,r1R1s2-8,optimal,30.0,30.0,0.0,0.23482918739318848,1,optimal,optimal,30.0,30.0,30.0,30.0
+20:2,r1R1s2-8,optimal,35.0,35.0,0.0,0.21526694297790527,1,optimal,optimal,35.0,35.0,35.0,35.0
 20:2,r1R1s2-9,optimal,82.0,82.0,0.0,18.374136924743652,5869,optimal,limit_reached,82.0,86.0,82.0,82.0
 20:2,r1R1s2-10,optimal,42.0,42.0,0.0,43.404747009277344,14434,optimal,limit_reached,42.0,42.0,42.0,42.0
 20:2,r1R2s1-1,optimal,31.0,31.0,0.0,1.2776410579681396,39,optimal,optimal,31.0,31.0,31.0,31.0
@@ -192,10 +192,10 @@ group,instance,mip_status,mip_objective,mip_bound,mip_gap,mip_runtime_s,mip_node
 20:2,r1R2s2-1,optimal,32.0,32.0,0.0,25.0849769115448,10807,optimal,optimal,32.0,32.0,32.0,32.0
 20:2,r1R2s2-2,optimal,33.0,33.0,0.0,1.3280649185180664,80,optimal,optimal,33.0,33.0,33.0,33.0
 20:2,r1R2s2-3,optimal,72.0,72.0,0.0,1.2895557880401611,125,optimal,limit_reached,72.0,73.0,73.0,72.0
-20:2,r1R2s2-4,optimal,34.0,34.0,0.0,31.510735034942627,7510,optimal,optimal,34.0,34.0,34.0,34.0
+20:2,r1R2s2-4,optimal,34.0,34.0,0.0,19.563508987426758,8954,optimal,optimal,34.0,34.0,34.0,34.0
 20:2,r1R2s2-5,optimal,35.0,35.0,0.0,1.16143798828125,41,optimal,optimal,35.0,36.0,35.0,35.0
 20:2,r1R2s2-6,optimal,48.0,48.0,0.0,41.606635093688965,35141,optimal,limit_reached,48.0,48.0,48.0,48.0
-20:2,r1R2s2-7,optimal,31.0,31.0,0.0,0.16826796531677246,1,optimal,optimal,31.0,31.0,31.0,31.0
+20:2,r1R2s2-7,optimal,31.0,31.0,0.0,0.8904669284820557,113,optimal,optimal,31.0,33.0,31.0,31.0
 20:2,r1R2s2-8,optimal,39.0,39.0,0.0,18.19149112701416,7480,optimal,limit_reached,39.0,47.0,39.0,39.0
 20:2,r1R2s2-9,optimal,34.0,34.0,0.0,100.23205900192261,19951,optimal,optimal,34.0,34.0,34.0,34.0
 20:2,r1R2s2-10,optimal,48.0,48.0,0.0,16.092283964157104,15259,optimal,limit_reached,48.0,48.0,48.0,48.0

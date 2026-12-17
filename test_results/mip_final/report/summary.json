@@ -78,7 +78,7 @@
       "instances": 80,
       "proven_optimal": 80,
       "time_limit_reached": 0,
-      "mean_runtime_s": 10.447566875815392,
+      "mean_runtime_s": 10.307009509205818,
       "median_runtime_s": 1.153652548789978,
       "max_runtime_s": 100.23205900192261,
       "legacy_proven_optimal": 71,
@@ -86,25 +86,25 @@
       "legacy_compared": 80,
       "methods": {
         "MIP": {
-          "mean_cmax": 51.7125,
+          "mean_cmax": 51.775,
           "mean_rpd": 0.0,
           "optimal": 80,
           "matches_best_known_only": 0
         },
         "DH": {
-          "mean_cmax": 52.2125,
-          "mean_rpd": 0.9740729215299122,
-          "optimal": 68,
+          "mean_cmax": 52.3,
+          "mean_rpd": 1.054718082820235,
+          "optimal": 67,
           "matches_best_known_only": 0
         },
         "ALNS": {
-          "mean_cmax": 51.7375,
+          "mean_cmax": 51.8,
           "mean_rpd": 0.03402777777777778,
           "optimal": 78,
           "matches_best_known_only": 0
         },
         "DRL-ALNS": {
-          "mean_cmax": 51.7125,
+          "mean_cmax": 51.775,
           "mean_rpd": 0.0,
           "optimal": 80,
           "matches_best_known_only": 0

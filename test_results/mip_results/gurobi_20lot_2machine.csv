@@ -16,7 +16,7 @@
 20 lot_2 machine/r1R1s2-5-job attributes 122020 (2021_10_01 07_23_06 UTC),optimal,30,30,0,556,1.491430044,gurobi_python_api_paper,Gurobi status 2
 20 lot_2 machine/r1R1s2-6-job attributes 122020 (2021_08_09 13_56_23 UTC),limit_reached,53,40,0.245283019,9966471,3600.002389,gurobi_python_api_paper,Gurobi status 9
 20 lot_2 machine/r1R1s2-7-job attributes 122020 (2021_10_01 07_23_06 UTC),limit_reached,45,35,0.222222222,13647872,3600.001894,gurobi_python_api_paper,Gurobi status 9
-20 lot_2 machine/r1R1s2-8-job attributes 122020 (2021_10_01 07_23_06 UTC),optimal,30,30,0,157,0.447852135,gurobi_python_api_paper,Gurobi status 2
+20 lot_2 machine/r1R1s2-8-job attributes 122020 (2021_10_01 07_23_06 UTC),optimal,35.0,35.0,0.0,248,1.5380189418792725,gurobi_python_api_paper,Gurobi status 2
 20 lot_2 machine/r1R1s2-9-job attributes 122020 (2021_10_01 07_23_06 UTC),limit_reached,82,49,0.402439024,7512598,3600.001573,gurobi_python_api_paper,Gurobi status 9
 20 lot_2 machine/r1R1s2-10-job attributes 122020 (2021_10_01 10_24_47 UTC),limit_reached,42,31,0.261904762,1349687,3600.175862,gurobi_python_api_paper,Gurobi status 9
 20 lot_2 machine/r1R2s1-1-job attributes 122020 (2021_08_09 13_56_23 UTC),optimal,31,31,0,1,0.305325985,gurobi_python_api_paper,Gurobi status 2
@@ -32,10 +32,10 @@
 20 lot_2 machine/r1R2s2-1-job attributes 122020 (2021_08_09 13_56_23 UTC),optimal,32,32,0,323680,1286.374519,gurobi_python_api_paper,Gurobi status 2
 20 lot_2 machine/r1R2s2-2-job attributes 122020 (2021_10_01 10_24_47 UTC),optimal,33,33,0,87,2.569000006,gurobi_python_api_paper,Gurobi status 2
 20 lot_2 machine/r1R2s2-3-job attributes 122020 (2021_10_01 07_23_06 UTC),limit_reached,72,45,0.375,1094891,3600.008576,gurobi_python_api_paper,Gurobi status 9
-20 lot_2 machine/r1R2s2-4-job attributes 122020 (2021_08_09 13_56_23 UTC),optimal,34,34,0,4379,14.82898211,gurobi_python_api_paper,Gurobi status 2
+20 lot_2 machine/r1R2s2-4-job attributes 122020 (2021_08_09 13_56_23 UTC),optimal,34.0,34.0,0.0,1013,9.197391986846924,gurobi_python_api_paper,Gurobi status 2
 20 lot_2 machine/r1R2s2-5-job attributes 122020 (2021_08_09 13_56_23 UTC),optimal,35,35,0,1358,6.682017088,gurobi_python_api_paper,Gurobi status 2
 20 lot_2 machine/r1R2s2-6-job attributes 122020 (2021_10_01 07_23_06 UTC),limit_reached,48,45,0.0625,5105381,3600.001903,gurobi_python_api_paper,Gurobi status 9
-20 lot_2 machine/r1R2s2-7-job attributes 122020 (2021_10_01 10_24_47 UTC),optimal,31,31,0,1,0.209016085,gurobi_python_api_paper,Gurobi status 2
+20 lot_2 machine/r1R2s2-7-job attributes 122020 (2021_10_01 10_24_47 UTC),optimal,31.0,31.0,0.0,937,2.3138601779937744,gurobi_python_api_paper,Gurobi status 2
 20 lot_2 machine/r1R2s2-8-job attributes 122020 (2021_08_09 13_56_23 UTC,limit_reached,39,38,0.025641026,14873481,3600.001464,gurobi_python_api_paper,Gurobi status 9
 20 lot_2 machine/r1R2s2-9-job attributes 122020 (2021_10_01 10_24_47 UTC),optimal,34,34,0,11297,7.284286022,gurobi_python_api_paper,Gurobi status 2
 20 lot_2 machine/r1R2s2-10-job attributes 122020 (2021_08_09 13_56_23 UTC),limit_reached,48,37,0.229166667,8928617,3600.001594,gurobi_python_api_paper,Gurobi status 9

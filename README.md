@@ -28,8 +28,12 @@ The dependencies above pin the environment used to check this public package. Us
 | E2 run results for three wall-clock budgets, 60 runs per budget | [Limited](test_results/e2_short_10inst/run_results.csv), [Moderate](test_results/e2_long_10inst/run_results.csv), [Extended](test_results/e2_extended_2xshort_10inst/run_results.csv) |
 | Per-instance results for the two 100-lot ablations | [No-SA](test_results/ablation_results/no_sa_100lot_fixed.csv), [Quality-only](test_results/ablation_results/quality_only_100lot_fixed.csv) |
 | irace configurations, evaluated objectives and held-out results | [tuning/irace/results-alns-reaction](tuning/irace/results-alns-reaction) |
+| Parameter calibration C1 (shared search parameters) and C2 (PPO hyperparameters): per-search results, C2 training and validation logs, checkpoints and the 12 assessment instances | [calibration_results](calibration_results) |
+| PPO checkpoints, training settings and logs of the two ablation policies | [results/ablation_no_sa](results/ablation_no_sa), [results/ablation_quality_only](results/ablation_quality_only) |
 
 The benchmark and decomposition heuristic follow [Nguyen and Sheen (2023)](https://doi.org/10.23055/ijietap.2023.30.2.8769). The small workbooks preserve the scheduling data and benchmark filenames. Identifying workbook author and editor metadata has been removed where present.
+
+Three workbooks in `dataset/20 lot_2 machine` (r1R1s2-8, r1R2s2-4, r1R2s2-7) contained zero processing times, zero or out-of-range lot sizes, or remaining lifetimes that did not follow the instance code. They were corrected to the settings of Table 7, and MIP, DH, ALNS-RW and DRL-ALNS were rerun on them with the original settings; the results in this release use the corrected files. The original workbooks, the changes and the checksums are in [dataset/original_errored](dataset/original_errored).
 
 The 300-lot CSV transcribes the authors' corrected comparison table, including its designated DRL-ALNS runtime column. At the reported precision, those times are 600 seconds lower per instance than the earlier archived runtime field. Use fresh output directories for reruns. [300-lot benchmark CSV](test_results/scalability_results/test_300lot_fixed.csv)
 
@@ -102,6 +106,34 @@ The checkpoint folders contain the recorded settings for each policy. This comma
 ~~~sh
 python BPM_Trainer.py --profile lot100 --total-timesteps 128000 --num-steps 128 --max-iterations 200 --ent-coef 0.03 --learning-rate 0.0003 --seed 1 --validation-instances 12 --validation-interval 100 --validation-iterations 200 --validation-seed 1000004 --validation-baseline-seed 1 --device cuda --save-path reproduced/policy-100/checkpoint-best.pt
 ~~~
+
+## Retrain the ablation policies
+
+The No-SA and Quality-only policies use the training budget, seed and PPO settings of Policy-100 (see the `run_config.json` in each folder).
+
+~~~sh
+python BPM_Trainer_NoSA.py --profile lot100 --total-timesteps 128000 --num-steps 128 --max-iterations 200 --ent-coef 0.03 --learning-rate 0.0003 --seed 1 --validation-instances 12 --validation-interval 100 --validation-iterations 200 --validation-seed 1000004 --validation-baseline-seed 1 --device cuda --save-path reproduced/ablation_no_sa/checkpoint-best.pt
+python BPM_Trainer_QualityOnly.py --profile lot100 --total-timesteps 128000 --num-steps 128 --max-iterations 200 --ent-coef 0.03 --learning-rate 0.0003 --seed 1 --validation-instances 12 --validation-interval 100 --validation-iterations 200 --validation-seed 1000004 --validation-baseline-seed 1 --device cuda --save-path reproduced/ablation_quality_only/checkpoint-best.pt
+~~~
+
+## Reproduce the parameter calibration (C1 and C2)
+
+The design and results are reported in Sections S5-S8 of the supplementary material. `run_calibration.py` writes to `calibration_results/`; rename or move the released folder first, because existing rows are skipped when a stage is resumed.
+
+- C1a: ALNS, 9 configurations (destroy fraction 0.2/0.4/0.6 x three SA settings), 24 tuning instances, 3 seeds (648 searches).
+- C1b: the current setting and the two best C1a configurations, 12 validation instances, 5 seeds (180 searches).
+- C1c: frozen Policy-100 with 5 shared-parameter settings, 12 validation instances, 3 seeds (180 searches).
+- C2: 5 PPO configurations (learning rate, entropy coefficient) x 3 training seeds, 128,000 steps each, then an assessment on 12 new 100-job instances with 3 search seeds (540 DRL searches and 36 ALNS searches).
+
+~~~sh
+python run_calibration.py C1a
+python run_calibration.py C1b
+python run_calibration.py C1c --device cpu
+python run_calibration.py C2 --device cuda            # or --only P1_s2 for a single run
+python assess_c2.py --device cpu
+~~~
+
+All searches use 200 iterations. Run one process per stage and CSV.
 
 ## Reproduce the reaction-factor calibration
 
